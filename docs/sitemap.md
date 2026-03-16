@@ -273,7 +273,7 @@
 
 ### 5.1 Dashboard
 
-**Client**
+**Traveler**
 - Upcoming Bookings · My Trips · Open Requests · Suggestions · Recent Chats
 
 **Supplier**

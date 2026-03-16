@@ -17,7 +17,7 @@ TravelSpace est une super-app de voyage qui centralise dans un seul produit :
 
 ## 2. Comptes et permissions
 
-### 2.1 Client
+### 2.1 Traveler
 
 | Action | Autorisé |
 |--------|----------|
@@ -37,7 +37,7 @@ TravelSpace est une super-app de voyage qui centralise dans un seul produit :
 
 | Action | Autorisé |
 |--------|----------|
-| Toutes les actions Client | ✅ |
+| Toutes les actions Traveler | ✅ |
 | Publier des listings (stay, activity, tour, transport) | ✅ |
 | Répondre à des demandes (open trips, requests) | ✅ |
 | Compléter un Open Trip (soumettre un service) | ✅ |
@@ -102,11 +102,11 @@ Compte vérifié étendu du Supplier.
 
 **Fonctionnement :**
 1. Le Supplier crée un listing (unité, tarifs, disponibilités, photos, règles)
-2. Le Client recherche via filtres (destination, dates, guests, prix, rating, amenities)
-3. Le Client consulte le Stay Detail (galerie, description, équipements, reviews, carte, profil hôte)
-4. Le Client sélectionne dates et guests → voir disponibilité
-5. Le Client réserve → paiement → confirmation → chat avec hôte possible
-6. Post-séjour : le Client laisse une review
+2. Le Traveler recherche via filtres (destination, dates, guests, prix, rating, amenities)
+3. Le Traveler consulte le Stay Detail (galerie, description, équipements, reviews, carte, profil hôte)
+4. Le Traveler sélectionne dates et guests → voir disponibilité
+5. Le Traveler réserve → paiement → confirmation → chat avec hôte possible
+6. Post-séjour : le Traveler laisse une review
 
 **Filtres :** destination, dates, guests, prix (min/max), rating minimum, vérifié uniquement, amenities (piscine, wifi, parking, etc.), politique d'annulation, instant booking.
 
@@ -127,9 +127,9 @@ Compte vérifié étendu du Supplier.
 
 **Fonctionnement :**
 1. Le Supplier crée une activité (type, description, capacité, durée, prix, créneaux)
-2. Le Client recherche (filtres : destination, date, prix, durée, individuel/groupe, langue)
-3. Le Client consulte l'Activity Detail
-4. Le Client choisit un créneau → réservation → paiement
+2. Le Traveler recherche (filtres : destination, date, prix, durée, individuel/groupe, langue)
+3. Le Traveler consulte l'Activity Detail
+4. Le Traveler choisit un créneau → réservation → paiement
 5. Option "Add to Trip" : ajoute l'activité à un trip existant ou crée un nouveau trip
 
 **Règles métier :**
@@ -148,8 +148,8 @@ Compte vérifié étendu du Supplier.
 
 **Fonctionnement :**
 1. Le Supplier/Organisation crée un tour avec itinéraire détaillé
-2. Le Client consulte le Tour Detail avec l'itinéraire jour par jour
-3. Le Client réserve une place (individuelle ou groupe)
+2. Le Traveler consulte le Tour Detail avec l'itinéraire jour par jour
+3. Le Traveler réserve une place (individuelle ou groupe)
 4. Option Join : rejoindre un tour existant avec des places libres
 
 **Règles métier :**
@@ -167,9 +167,9 @@ Compte vérifié étendu du Supplier.
 **Catégories :** Airport Transfers, Tourist Transport, Private Driver, Car Rental, Van/Minibus, Flight Tickets, Train Tickets, Ferry Tickets, Bus Tickets.
 
 **Fonctionnement :**
-1. Le Client entre itinéraire (départ, arrivée, date, passagers)
+1. Le Traveler entre itinéraire (départ, arrivée, date, passagers)
 2. Résultats filtrés par type, prix, rating, véhicule
-3. Le Client réserve → paiement → confirmation + coordonnées chauffeur/provider
+3. Le Traveler réserve → paiement → confirmation + coordonnées chauffeur/provider
 
 **Règles métier :**
 - Airport Transfer : le provider suit les infos de vol pour ajuster l'heure
@@ -180,7 +180,7 @@ Compte vérifié étendu du Supplier.
 
 #### 3.2.5 Trips
 
-**Description :** Trips complets créés par des Clients, Suppliers ou Organisations.
+**Description :** Trips complets créés par des Travelers, Suppliers ou Organisations.
 
 **Concept :** Un Trip est un assemblage d'éléments (stay, activity, transport, guide) avec un itinéraire, des dates, un budget et des participants.
 
@@ -198,7 +198,7 @@ Compte vérifié étendu du Supplier.
 - `cancelled` : annulé
 
 **Fonctionnement :**
-1. Créateur (Client/Supplier/Organisation) crée le Trip
+1. Créateur (Traveler/Supplier/Organisation) crée le Trip
 2. Définit itinéraire, dates, budget, type (individual/group), visibilité (public/private)
 3. Ajoute des composants (stays, activities, transport) via Marketplace ou Open Trip
 4. Publie le Trip
@@ -218,9 +218,9 @@ Compte vérifié étendu du Supplier.
 **Description :** Trips incomplets ouverts à la complétion.
 
 **Raison d'être :**
-- Un Client a une idée de trip mais n'a pas trouvé tous les éléments
-- Un Client cherche d'autres voyageurs pour compléter un groupe
-- Un Client cherche des Suppliers pour des composants spécifiques
+- Un Traveler a une idée de trip mais n'a pas trouvé tous les éléments
+- Un Traveler cherche d'autres voyageurs pour compléter un groupe
+- Un Traveler cherche des Suppliers pour des composants spécifiques
 - Un Supplier cherche des partenaires pour assembler une offre
 
 **Statuts possibles :**
@@ -235,7 +235,7 @@ Compte vérifié étendu du Supplier.
 **Fonctionnement :**
 1. Créateur publie un Open Trip avec description du besoin
 2. Suppliers voient les Open Trips correspondant à leurs services → soumettre une proposition
-3. Autres Clients voient les Open Trips avec `Missing Travelers` → demande de rejoindre
+3. Autres Travelers voient les Open Trips avec `Missing Travelers` → demande de rejoindre
 4. Quand tous les éléments sont complets : le Trip passe en statut `confirmed`
 
 **Flux de proposition Supplier :**
@@ -263,7 +263,7 @@ Compte vérifié étendu du Supplier.
 **Fonctionnement :**
 - Les Suppliers créent des Deals avec prix réduit, période de validité et conditions
 - Les Deals apparaissent dans la section Deals, sur la Home et dans les résultats de recherche (badge)
-- Le Client peut "Claim" un Deal (réservation directe) ou le sauvegarder / partager
+- Le Traveler peut "Claim" un Deal (réservation directe) ou le sauvegarder / partager
 - Les Flash Deals ont un compte à rebours visible
 
 **Règles métier :**
@@ -280,11 +280,11 @@ Compte vérifié étendu du Supplier.
 **Types :** Personal, Luxury, Group, Corporate.
 
 **Fonctionnement :**
-1. Le Client soumet une requête (destination, dates, budget, préférences)
+1. Le Traveler soumet une requête (destination, dates, budget, préférences)
 2. Attribution à un concierge (humain ou Trip Pilot avancé)
 3. Communication via Concierge Chat
 4. Le concierge propose un itinéraire géré
-5. Client approuve et paie
+5. Traveler approuve et paie
 6. Suivi en temps réel possible
 
 ---
@@ -323,7 +323,7 @@ Compte vérifié étendu du Supplier.
 
 #### 3.3.5 Events
 
-- Événements créés par des Clients, Suppliers ou Organisations
+- Événements créés par des Travelers, Suppliers ou Organisations
 - Types : événement local, trip event, meet-up de voyageurs
 - Rejoindre un événement = inscription + notification de rappel
 
@@ -344,12 +344,12 @@ Compte vérifié étendu du Supplier.
 
 | Type | Description |
 |------|-------------|
-| Individual Chat | 2 utilisateurs (client ↔ client, client ↔ supplier, etc.) |
+| Individual Chat | 2 utilisateurs (traveler ↔ traveler, traveler ↔ supplier, etc.) |
 | Group Chat | Plusieurs utilisateurs (groupe Community) |
 | Trip Chat | Tous les participants d'un Trip |
-| Negotiation Chat | Client ↔ Supplier lors d'une soumission d'offre |
+| Negotiation Chat | Traveler ↔ Supplier lors d'une soumission d'offre |
 | Supplier-to-Supplier Chat | Collaboration entre Suppliers |
-| Concierge Chat | Client ↔ Concierge |
+| Concierge Chat | Traveler ↔ Concierge |
 | Support Chat | Utilisateur ↔ Support TravelSpace |
 
 #### Fonctionnalités
@@ -373,7 +373,7 @@ Compte vérifié étendu du Supplier.
 
 #### 3.5.1 Dashboard
 
-**Client :** upcoming bookings, my trips, open requests, suggestions, recent chats.
+**Traveler :** upcoming bookings, my trips, open requests, suggestions, recent chats.
 
 **Supplier :** bookings, matching requests (open trips et demandes matchant ses services), revenue (ce mois), profile improvement score, open opportunities.
 
@@ -498,7 +498,7 @@ Pour les Organisations qui assemblent des trips complexes.
 
 **Architecture des notes :**
 
-Pour chaque Trip complété, le Client peut noter :
+Pour chaque Trip complété, le Traveler peut noter :
 
 1. **Le Trip global** (1-5 étoiles + commentaire) — mesure l'expérience complète
 2. **Chaque Supplier individuellement** (1-5 étoiles + commentaire par dimension) — permet d'identifier précisément l'origine d'une mauvaise expérience
@@ -516,7 +516,7 @@ Pour chaque Trip complété, le Client peut noter :
 - Les reviews négatives déclenchent une alerte dans l'Admin Panel
 
 **Règles :**
-- Un Client ne peut noter qu'après la fin de la réservation / du trip
+- Un Traveler ne peut noter qu'après la fin de la réservation / du trip
 - Un Supplier peut répondre publiquement à une review
 - Les reviews sont modérées (signalement possible)
 - Une review ne peut pas être supprimée par le Supplier, seulement par l'Admin en cas de violation
@@ -553,16 +553,16 @@ Pour chaque Trip complété, le Client peut noter :
 
 ### 3.9 Système de paiement
 
-**Principe :** Le Client paie une seule fois. La plateforme distribue automatiquement les montants aux Suppliers concernés.
+**Principe :** Le Traveler paie une seule fois. La plateforme distribue automatiquement les montants aux Suppliers concernés.
 
 **Flux de paiement :**
 ```
-Client paie → Escrow/Wallet plateforme → Confirmation du service → Split automatique → Payout Suppliers
+Traveler paie → Escrow/Wallet plateforme → Confirmation du service → Split automatique → Payout Suppliers
 ```
 
 **Étapes détaillées :**
-1. **Booking** : Client sélectionne son service et valide
-2. **Paiement** : Client paie via le moyen de son choix
+1. **Booking** : Traveler sélectionne son service et valide
+2. **Paiement** : Traveler paie via le moyen de son choix
 3. **Escrow** : Le montant est retenu sur le wallet plateforme
 4. **Confirmation** : Supplier confirme la prestation (check-in, départ, etc.)
 5. **Split** : La plateforme calcule la répartition (Supplier A : X%, Supplier B : Y%, commission plateforme : Z%)
@@ -630,8 +630,8 @@ Trip total = 1200€
 
 ### Annulations
 - Chaque Supplier définit sa politique (flexible / modérée / stricte)
-- En cas d'annulation par le Supplier : remboursement intégral + compensation Client si applicable
-- En cas d'annulation par le Client : selon la politique du Supplier
+- En cas d'annulation par le Supplier : remboursement intégral + compensation Traveler si applicable
+- En cas d'annulation par le Traveler : selon la politique du Supplier
 
 ### RGPD / Privacy
 - Les données de localisation ne sont jamais stockées sans consentement explicite

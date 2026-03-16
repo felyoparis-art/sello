@@ -90,7 +90,7 @@ CREATE TABLE users (
     email           VARCHAR(255) UNIQUE NOT NULL,
     phone           VARCHAR(50),
     password_hash   VARCHAR(255),
-    account_type    ENUM('client', 'supplier', 'organization') NOT NULL DEFAULT 'client',
+    account_type    ENUM('traveler', 'supplier', 'organization') NOT NULL DEFAULT 'traveler',
     status          ENUM('active', 'suspended', 'pending_verification', 'deleted') DEFAULT 'active',
     created_at      TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at      TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
@@ -834,8 +834,8 @@ CREATE TABLE ai_sessions (
 ### Objectif
 
 Faire correspondre :
-1. Client ↔ offre existante (Search)
-2. Client ↔ supplier compatible
+1. Traveler ↔ offre existante (Search)
+2. Traveler ↔ supplier compatible
 3. Supplier ↔ demande Open Trip
 4. Open Trip ↔ participants potentiels
 5. Supplier ↔ Supplier collaboratif
@@ -913,7 +913,7 @@ match_score =
 
 ### Matrice de permissions
 
-| Action | Client | Supplier | Organisation | Admin |
+| Action | Traveler | Supplier | Organisation | Admin |
 |--------|--------|----------|--------------|-------|
 | Créer un booking | ✅ | ✅ | ✅ | ✅ |
 | Créer un listing | ❌ | ✅ | ✅ | ✅ |
